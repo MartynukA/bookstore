@@ -1,0 +1,206 @@
+[
+{
+  "model": "books.category",
+  "pk": 1,
+  "fields": {
+    "name": "Художня література",
+    "description": ""
+  }
+},
+{
+  "model": "books.category",
+  "pk": 2,
+  "fields": {
+    "name": "Поезія",
+    "description": ""
+  }
+},
+{
+  "model": "books.category",
+  "pk": 3,
+  "fields": {
+    "name": "Історична література",
+    "description": ""
+  }
+},
+{
+  "model": "books.author",
+  "pk": 1,
+  "fields": {
+    "first_name": "Тарас",
+    "last_name": "Шевченко",
+    "birth_date": "1814-09-15",
+    "country": "Україна"
+  }
+},
+{
+  "model": "books.author",
+  "pk": 2,
+  "fields": {
+    "first_name": "Ліна",
+    "last_name": "Костенко",
+    "birth_date": "1930-01-02",
+    "country": "Україна"
+  }
+},
+{
+  "model": "books.author",
+  "pk": 3,
+  "fields": {
+    "first_name": "Іван",
+    "last_name": "Франко",
+    "birth_date": "1856-02-05",
+    "country": "Україна"
+  }
+},
+{
+  "model": "books.author",
+  "pk": 4,
+  "fields": {
+    "first_name": "Леся",
+    "last_name": "Українка",
+    "birth_date": "1871-02-09",
+    "country": "Україна"
+  }
+},
+{
+  "model": "books.book",
+  "pk": 1,
+  "fields": {
+    "title": "Кобзар",
+    "category": 2,
+    "author": 1,
+    "published_date": "1840-01-01",
+    "price": "150.00",
+    "stock": 20,
+    "is_available": true,
+    "language": "Українська"
+  }
+},
+{
+  "model": "books.book",
+  "pk": 2,
+  "fields": {
+    "title": "Гайдамаки",
+    "category": 3,
+    "author": 1,
+    "published_date": "1841-01-01",
+    "price": "180.00",
+    "stock": 15,
+    "is_available": true,
+    "language": "Українська"
+  }
+},
+{
+  "model": "books.book",
+  "pk": 3,
+  "fields": {
+    "title": "Маруся Чурай",
+    "category": 1,
+    "author": 2,
+    "published_date": "1979-01-01",
+    "price": "200.00",
+    "stock": 18,
+    "is_available": true,
+    "language": "Українська"
+  }
+},
+{
+  "model": "books.book",
+  "pk": 4,
+  "fields": {
+    "title": "Берестечко",
+    "category": 3,
+    "author": 2,
+    "published_date": "1999-01-01",
+    "price": "190.00",
+    "stock": 10,
+    "is_available": true,
+    "language": "Українська"
+  }
+},
+{
+  "model": "books.book",
+  "pk": 5,
+  "fields": {
+    "title": "Захар Беркут",
+    "category": 3,
+    "author": 3,
+    "published_date": "1883-01-01",
+    "price": "220.00",
+    "stock": 12,
+    "is_available": true,
+    "language": "Українська"
+  }
+},
+{
+  "model": "books.book",
+  "pk": 6,
+  "fields": {
+    "title": "Каменярі",
+    "category": 2,
+    "author": 3,
+    "published_date": "1878-01-01",
+    "price": "160.00",
+    "stock": 9,
+    "is_available": true,
+    "language": "Українська"
+  }
+},
+{
+  "model": "books.book",
+  "pk": 7,
+  "fields": {
+    "title": "Лісова пісня",
+    "category": 1,
+    "author": 4,
+    "published_date": "1911-01-01",
+    "price": "210.00",
+    "stock": 14,
+    "is_available": true,
+    "language": "Українська"
+  }
+},
+{
+  "model": "books.book",
+  "pk": 8,
+  "fields": {
+    "title": "Бояриня",
+    "category": 3,
+    "author": 4,
+    "published_date": "1910-01-01",
+    "price": "175.00",
+    "stock": 7,
+    "is_available": true,
+    "language": "Українська"
+  }
+},
+{
+  "model": "books.book",
+  "pk": 9,
+  "fields": {
+    "title": "Давня казка",
+    "category": 2,
+    "author": 4,
+    "published_date": "1893-01-01",
+    "price": "170.00",
+    "stock": 5,
+    "is_available": true,
+    "language": "Українська"
+  }
+},
+{
+  "model": "books.book",
+  "pk": 10,
+  "fields": {
+    "title": "Мойсей",
+    "category": 2,
+    "author": 3,
+    "published_date": "1905-01-01",
+    "price": "185.00",
+    "stock": 0,
+    "is_available": false,
+    "language": "Українська"
+  }
+}
+]

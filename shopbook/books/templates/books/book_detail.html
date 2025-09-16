@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ book.title }} — Деталі{% endblock %}
+
+{% block content %}
+<div class="card my-4">
+  <div class="card-body">
+    <h1 class="h3 mb-3">{{ book.title }}</h1>
+
+    <p class="mb-1">
+      <strong>Автор:</strong> {{ book.author.first_name }} {{ book.author.last_name }}
+    </p>
+    {% if book.category %}
+      <p class="mb-1">
+        <strong>Категорія:</strong>
+        <a href="{% url 'category_detail' book.category.pk %}">{{ book.category.name }}</a>
+      </p>
+    {% endif %}
+    {% if book.published_date %}
+      <p class="mb-1"><strong>Рік:</strong> {{ book.published_date|date:"Y" }}</p>
+    {% endif %}
+    {% if book.language %}
+      <p class="mb-1"><strong>Мова:</strong> {{ book.language }}</p>
+    {% endif %}
+    {% if book.price %}
+      <p class="mb-3"><strong>Ціна:</strong> {{ book.price }} ₴</p>
+    {% endif %}
+
+    {% if book.is_available and book.stock|default:0 > 0 %}
+      <button class="btn btn-primary" type="button">Купити</button>
+      <span class="ms-2 text-muted">В наявності: {{ book.stock }}</span>
+    {% else %}
+      <button class="btn btn-secondary" type="button" disabled>Немає в наявності</button>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
