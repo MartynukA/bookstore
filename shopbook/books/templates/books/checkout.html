@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Оформлення замовлення{% endblock %}
+
+{% block content %}
+<h1 class="h3 my-4">Оформлення замовлення</h1>
+
+<div class="row g-4">
+  <div class="col-md-7">
+    <form method="post" class="card card-body">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+      {% endif %}
+
+      <div class="mb-3">
+        <label class="form-label">ПІБ</label>
+        {{ form.full_name }}
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Телефон</label>
+        {{ form.phone }}
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        {{ form.email }}
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Адреса доставки</label>
+        {{ form.address }}
+      </div>
+
+      <button type="submit" class="btn btn-primary">Підтвердити замовлення</button>
+    </form>
+  </div>
+
+  <div class="col-md-5">
+    <div class="card">
+      <div class="card-header">Ваше замовлення</div>
+      <ul class="list-group list-group-flush">
+        {% for it in items %}
+          <li class="list-group-item d-flex justify-content-between">
+            <div>
+              <div class="fw-semibold">{{ it.book.title }}</div>
+              <small class="text-muted">{{ it.book.price }} ₴ × {{ it.quantity }}</small>
+            </div>
+            <div>{{ it.line_total }} ₴</div>
+          </li>
+        {% endfor %}
+        <li class="list-group-item d-flex justify-content-between">
+          <div class="fw-semibold">Разом</div>
+          <div class="fw-semibold">{{ total }} ₴</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

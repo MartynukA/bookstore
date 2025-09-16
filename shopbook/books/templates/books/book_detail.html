@@ -28,7 +28,10 @@
     {% endif %}
 
     {% if book.is_available and book.stock|default:0 > 0 %}
-      <button class="btn btn-primary" type="button">Купити</button>
+      <form action="{% url 'cart_add' book.pk %}" method="post" class="d-inline">
+        {% csrf_token %}
+        <button class="btn btn-primary" type="submit">Купити</button>
+      </form>
       <span class="ms-2 text-muted">В наявності: {{ book.stock }}</span>
     {% else %}
       <button class="btn btn-secondary" type="button" disabled>Немає в наявності</button>

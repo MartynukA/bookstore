@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Кошик{% endblock %}
+
+{% block content %}
+<h1 class="h3 my-4">Кошик</h1>
+
+{% if items %}
+  <ul class="list-group mb-3">
+    {% for it in items %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          <a href="{% url 'book_detail' it.book.pk %}" class="fw-semibold">{{ it.book.title }}</a>
+          <small class="text-muted d-block">{{ it.book.author.first_name }} {{ it.book.author.last_name }}</small>
+          <span class="badge bg-light text-dark">{{ it.book.price }} ₴ × {{ it.quantity }}</span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <span class="fw-semibold">{{ it.line_total }} ₴</span>
+          <a class="btn btn-sm btn-outline-danger" href="{% url 'cart_remove' it.book.pk %}">×</a>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+
+  <div class="d-flex justify-content-between align-items-center">
+    <div class="fs-5">Разом: <strong>{{ total }} ₴</strong></div>
+    <div class="d-flex gap-2">
+      <a href="{% url 'index' %}" class="btn btn-outline-secondary">Продовжити покупки</a>
+      <a href="{% url 'checkout' %}" class="btn btn-primary">Оформити замовлення</a>
+    </div>
+  </div>
+{% else %}
+  <div class="alert alert-info">Кошик порожній.</div>
+  <a href="{% url 'index' %}" class="btn btn-primary">До каталогу</a>
+{% endif %}
+{% endblock %}

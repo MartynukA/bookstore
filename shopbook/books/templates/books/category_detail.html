@@ -20,7 +20,10 @@
       <div class="d-flex align-items-center gap-2">
         {% if b.price %}<span class="badge bg-light text-dark">{{ b.price }} ₴</span>{% endif %}
         {% if b.is_available and b.stock|default:0 > 0 %}
-          <button class="btn btn-sm btn-primary" type="button">Купити</button>
+          <form action="{% url 'cart_add' b.pk %}" method="post" class="d-inline">
+            {% csrf_token %}
+            <button class="btn btn-sm btn-primary" type="submit">Купити</button>
+          </form>
         {% else %}
           <button class="btn btn-sm btn-secondary" type="button" disabled>Немає</button>
         {% endif %}
